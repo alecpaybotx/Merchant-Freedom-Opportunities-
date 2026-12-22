@@ -140,6 +140,8 @@
         if (res.ok) {
           this.style.display = 'none';
           if (success) success.classList.add('is-visible');
+          btn.textContent = original;
+          btn.disabled = false;
         } else {
           btn.textContent = original;
           btn.disabled = false;
