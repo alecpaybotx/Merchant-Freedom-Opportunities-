@@ -57,5 +57,6 @@ Ensure that endpoint remains active and accepts the field names: `fname`, `lname
 
 ## Notes
 
-- Calculator: monthly fees = card volume × effective rate. Cash-discount comparison assumes a properly configured program can offset processing toward ~$0 net on card volume (labeled assumption; results vary).
+- Calculator: monthly fees = card volume × effective rate. It shows illustrative current processing cost only. It does not estimate savings or claim $0 processing.
+- Offer copy: free no-obligation statement analysis (Alec replies within 24 hours); cash discount (2–4% off posted card prices) or lower traditional rates; Clover and Square alongside 1PriceSwipes and Paybotx; POS hardware at $0 out of pocket for qualifying volume, distinct from software.
 - Images live in `images/` (webp preferred; logo also as png for OG/favicon).

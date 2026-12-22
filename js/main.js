@@ -5,11 +5,9 @@
     return '$' + Math.round(n).toLocaleString('en-US');
   }
 
-  /* ── Calculator (honest model) ──
-     Current monthly fees = card volume × effective rate.
-     Cash-discount path: properly configured program can offset
-     processing so net merchant processing cost approaches $0
-     on card volume. No unused sliders. */
+  /* ── Calculator (current cost only) ──
+     Monthly processing cost = card volume × effective rate.
+     This tool does not estimate savings or claim $0 processing. */
   function calcSavings() {
     var revEl = document.getElementById('revenue');
     var rateEl = document.getElementById('rate');
@@ -22,9 +20,6 @@
     var currentFees = rev * rate;
     var annual = currentFees * 12;
     var fiveyr = currentFees * 60;
-    // Net with cash discount approaches $0 on card volume
-    var withCd = 0;
-    var monthlySavings = currentFees - withCd;
 
     var setText = function (id, text) {
       var el = document.getElementById(id);
@@ -36,12 +31,6 @@
     setText('current-monthly', fmt(currentFees));
     setText('annual-loss', fmt(annual));
     setText('fiveyear-loss', fmt(fiveyr));
-    setText('bar-old-label', fmt(currentFees) + '/mo');
-    setText('bar-new-label', fmt(withCd) + '/mo');
-    setText('monthly-savings', fmt(monthlySavings));
-
-    var oldBar = document.getElementById('bar-old');
-    if (oldBar) oldBar.style.width = '100%';
   }
 
   ['revenue', 'rate'].forEach(function (id) {
